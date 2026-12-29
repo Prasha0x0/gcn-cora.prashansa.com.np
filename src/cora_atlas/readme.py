@@ -92,6 +92,20 @@ uv run python -m cora_atlas.readme
 
 For a shorter experiment, [open the CPU notebook in Colab](https://colab.research.google.com/github/Prasha0x0/gcn-cora.prashansa.com.np/blob/main/notebooks/cora.ipynb). It fits the MLP and GCN and plots a projection of the GCN hidden layer.
 
+## Preview the site locally
+
+Use Node.js 26, as specified in [site/.node-version](site/.node-version). From the repository root, install the locked npm packages and the matching Playwright Chromium. The build uses Chromium to render the paper PDF. On Linux, if Chromium’s system libraries are missing, use `npx playwright install --with-deps chromium`.
+
+```bash
+cd site
+npm ci
+npx playwright install chromium
+npm run build
+npm run preview -- --ip 127.0.0.1 --port 8787
+```
+
+Open [http://127.0.0.1:8787](http://127.0.0.1:8787) to preview the built site. The PDF is generated in `site/dist/paper/`.
+
 ## How much does the split matter?
 
 I row-normalise the {

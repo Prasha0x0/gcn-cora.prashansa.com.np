@@ -22,8 +22,24 @@ const sample=record(d,r.tables.example.paper,r.dataset.topics);
 <div class="lab-controls"><label>Rotation <input id="rotation" type="range" min="-180" max="180" value="0"/></label><label>Tilt <input id="tilt" type="range" min="-90" max="90" value="0"/></label><label>Zoom <input id="zoom" type="range" min="1" max="4" step=".1" value="1"/></label></div>
 <details id="directory"><summary>Browse papers in a table</summary><div id="catalog"></div><button id="prev">Previous papers</button> <button id="next">Next papers</button></details></div>
 <Legend/><section id="record"><p class="eyebrow">Saved predictions · seed {r.settings.export_seed}</p><h2 id="paper-heading" tabindex="-1">Paper {sample.id}</h2><p id="truth">True topic: {sample.topic} · {r.dataset.split_names[d.split[sample.id]]} split</p>
+<p class="table-scroll-hint">Scroll sideways to see all columns.</p>
 <Table caption="Probability of each model’s predicted topic" headings={['Model','Answer','Probability','Result']} rows={sample.answers}/>
 <h3>Citation neighbours</h3><div id="neighbours">{sample.neighbours.map(i=>'Paper '+i+' · '+r.dataset.topics[d.topic[i]].replaceAll('_',' ')).join(', ')}</div>
 <h3>Suggested, not checked</h3><p>These candidates exclude all existing links and the selected paper.</p><div id="suggestions">{sample.suggestions.map(i=>'Paper '+i).join(', ')}</div>
 <h3>Recovered hidden links</h3><p>Links ranked in the first fifty from either end. The two ranks start from opposite papers.</p><div id="recovered">{sample.recovered.length?sample.recovered.map(x=>`Paper ${x.paper} · ${x.split} · ranks ${x.from} and ${x.back}`).join(', '):'None for this paper.'}</div></section></article></Base>
 <script>import '../scripts/lab';</script>
+<style>
+  .table-scroll-hint {
+    display: none;
+  }
+  @media (max-width: 420px) {
+    .table-scroll-hint {
+      display: block;
+      margin-block: 0.75rem 0;
+      font-size: 0.85rem;
+    }
+    .table-scroll-hint + :global(.table-wrap) {
+      margin-block-start: 0.35rem;
+    }
+  }
+</style>
