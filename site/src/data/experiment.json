@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "dataset": {
+    "papers": 2708,
+    "links": 5278,
+    "entries": 10556,
+    "features": 1433,
+    "same_topic_fraction": 0.8099658961727927,
+    "topics": [
+      "Theory",
+      "Reinforcement_Learning",
+      "Genetic_Algorithms",
+      "Neural_Networks",
+      "Probabilistic_Methods",
+      "Case_Based",
+      "Rule_Learning"
+    ],
+    "topic_counts": [
+      351,
+      217,
+      418,
+      818,
+      426,
+      298,
+      180
+    ],
+    "colors": [
+      "#78C7F0",
+      "#FAC879",
+      "#B0DC91",
+      "#F18C83",
+      "#C6B6F7",
+      "#57D4C4",
+      "#F3ABCE"
+    ],
+    "marks": [
+      "dot",
+      "ring",
+      "cross",
+      "triangle",
+      "square",
+      "diamond",
+      "six points"
+    ],
+    "split_names": [
+      "train",
+      "validation",
+      "test",
+      "unused"
+    ],
+    "split_counts": [
+      140,
+      500,
+      1000,
+      1068
+    ]
+  },
+  "settings": {
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "torch": "2.8.0+cpu",
+      "torch-geometric": "2.6.1",
+      "scikit-learn": "1.7.2",
+      "matplotlib": "3.10.9",
+      "python": "3.12.3"
+    },
+    "device": "cpu",
+    "threads_per_fit": 1,
+    "export_seed": 0,
+    "sd_ddof": 0,
+    "node": {
+      "hidden": 64,
+      "gat_heads": 8,
+      "gat_width": 8,
+      "gat_lr": 0.005,
+      "lr": 0.01,
+      "dropout": 0.5,
+      "gat_dropout": 0.6,
+      "weight_decay": 0.0005,
+      "epochs": 300,
+      "patience": 50,
+      "selection": "first maximum validation accuracy",
+      "optimizer": "Adam",
+      "normalization": "row sum"
+    },
+    "link": {
+      "hidden": 128,
+      "embedding": 64,
+      "epochs": 200,
+      "dropout": 0.5,
+      "lr": 0.01,
+      "validation_fraction": 0.05,
+      "test_fraction": 0.1,
+      "negative_ratio": 1,
+      "selection": "first maximum validation ROC AUC"
+    },
+    "layouts": {
+      "n_components": 3,
+      "perplexity": 30,
+      "init": "pca",
+      "random_state": 0,
+      "learning_rate": "auto",
+      "max_iter": 1000,
+      "method": "barnes_hut",
+      "angle": 0.5,
+      "n_jobs": 1
+    },
+    "alignment": "centred similarity Procrustes, reflections allowed"
+  },
+  "tables": {
+    "public": {
+      "MLP": {
+        "mean": 0.5853499999999999,
+        "sd": 0.007604439492822603
+      },
+      "GCN": {
+        "mean": 0.82495,
+        "sd": 0.005995623403783802
+      },
+      "GraphSAGE": {
+        "mean": 0.8059,
+        "sd": 0.008785783971849053
+      },
+      "GAT": {
+        "mean": 0.8201499999999999,
+        "sd": 0.009629511929480087
+      }
+    },
+    "random": {
+      "MLP": {
+        "mean": 0.58,
+        "sd": 0.017731328207441197
+      },
+      "GCN": {
+        "mean": 0.8038000000000001,
+        "sd": 0.00834026378479721
+      },
+      "GraphSAGE": {
+        "mean": 0.7859,
+        "sd": 0.015300000000000013
+      },
+      "GAT": {
+        "mean": 0.8051,
+        "sd": 0.02062256046178551
+      }
+    },
+    "by_topic": {
+      "MLP": {
+        "seed": 0,
+        "confusion": [
+          [
+            69,
+            11,
+            6,
+            15,
+            15,
+            7,
+            7
+          ],
+          [
+            2,
+            66,
+            5,
+            9,
+            1,
+            7,
+            1
+          ],
+          [
+            13,
+            13,
+            90,
+            13,
+            1,
+            3,
+            11
+          ],
+          [
+            28,
+            21,
+            21,
+            177,
+            35,
+            18,
+            19
+          ],
+          [
+            14,
+            4,
+            7,
+            17,
+            90,
+            13,
+            4
+          ],
+          [
+            12,
+            9,
+            4,
+            10,
+            2,
+            56,
+            10
+          ],
+          [
+            6,
+            4,
+            0,
+            2,
+            4,
+            9,
+            39
+          ]
+        ],
+        "accuracy": [
+          0.5307692307692308,
+          0.7252747252747253,
+          0.625,
+          0.554858934169279,
+          0.6040268456375839,
+          0.5436893203883495,
+          0.609375
+        ]
+      },
+      "GCN": {
+        "seed": 0,
+        "confusion": [
+          [
+            105,
+            5,
+            2,
+            8,
+            3,
+            2,
+            5
+          ],
+          [
+            2,
+            78,
+            5,
+            4,
+            0,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            129,
+            6,
+            0,
+            1,
+            0
+          ],
+          [
+            18,
+            3,
+            5,
+            273,
+            12,
+            4,
+            4
+          ],
+          [
+            9,
+            1,
+            0,
+            12,
+            120,
+            6,
+            1
+          ],
+          [
+            9,
+            2,
+            4,
+            0,
+            0,
+            80,
+            8
+          ],
+          [
+            10,
+            2,
+            0,
+            1,
+            0,
+            2,
+            49
+          ]
+        ],
+        "accuracy": [
+          0.8076923076923077,
+          0.8571428571428571,
+          0.8958333333333334,
+          0.8557993730407524,
+          0.8053691275167785,
+          0.7766990291262136,
+          0.765625
+        ]
+      }
+    },
+    "links": {
+      "GCN": {
+        "roc_auc": {
+          "mean": 0.9246589301081268,
+          "sd": 0.005297867887865055
+        },
+        "average_precision": {
+          "mean": 0.9278761267022668,
+          "sd": 0.006234498796640457
+        }
+      },
+      "Common neighbours": {
+        "roc_auc": {
+          "mean": 0.7175566829535265,
+          "sd": 0.007763589512447064
+        },
+        "average_precision": {
+          "mean": 0.7153134086059658,
+          "sd": 0.007719796088866308
+        }
+      },
+      "Adamic-Adar": {
+        "roc_auc": {
+          "mean": 0.7182541254244245,
+          "sd": 0.007795775237010304
+        },
+        "average_precision": {
+          "mean": 0.7190367090485549,
+          "sd": 0.007807248340505004
+        }
+      },
+      "Preferential attachment": {
+        "roc_auc": {
+          "mean": 0.6371457427924343,
+          "sd": 0.02301451695956916
+        },
+        "average_precision": {
+          "mean": 0.6807432860498108,
+          "sd": 0.02242586391537213
+        }
+      },
+      "Word cosine": {
+        "roc_auc": {
+          "mean": 0.8045396771673106,
+          "sd": 0.019034271242236243
+        },
+        "average_precision": {
+          "mean": 0.8247764044953649,
+          "sd": 0.016731326532075975
+        }
+      }
+    },
+    "recovery": {
+      "validation": {
+        "top_10": 91,
+        "top_50": 165,
+        "links": 263
+      },
+      "test": {
+        "top_10": 189,
+        "top_50": 332,
+        "links": 527
+      }
+    },
+    "example": {
+      "paper": 1790,
+      "topic": "Reinforcement_Learning",
+      "first": 3,
+      "second": 15,
+      "suggested_topics": [
+        "Reinforcement_Learning",
+        "Reinforcement_Learning",
+        "Reinforcement_Learning",
+        "Reinforcement_Learning",
+        "Neural_Networks"
+      ]
+    }
+  },
+  "seeds": {
+    "public": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "random": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "links": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "text": {
+    "layout": "Both maps use the same 3D t-SNE settings. The graph map is turned and scaled to match the word map. Positions between the endpoints are an interpolation. Distances between far groups have no exact meaning.",
+    "graph": "Two papers are linked by a citation. The graph records no direction.",
+    "suggestions": "Suggested, not checked. Existing links and the paper itself are excluded.",
+    "hidden_links": "Each row gives the two paper indices, split (0 validation, 1 test), and the one-based rank from each end. Ranks exclude the paper itself and its training neighbours. Count a link once when either end finds it.",
+    "probability": "Softmax over the seven topics in label order. The probability beside an answer is the entry for the predicted topic.",
+    "example": "The first test paper in index order that the MLP misses and the GCN gets right, with both shells occupied and 10 to 40 distinct other papers within two steps.",
+    "limits": "Cora is small and old. Changing the labelled papers changes the measured accuracy. Balanced link tests make discovery look easier than searching all missing pairs."
+  }
+}

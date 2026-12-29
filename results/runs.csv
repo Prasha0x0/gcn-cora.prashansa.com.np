@@ -1,0 +1,221 @@
+experiment,model,model_seed,split_seed,metric,value,device,torch_version,pyg_version,settings_source
+public,MLP,0,,accuracy,0.587,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,1,,accuracy,0.575,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,2,,accuracy,0.569,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,3,,accuracy,0.59,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,4,,accuracy,0.588,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,5,,accuracy,0.592,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,6,,accuracy,0.589,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,7,,accuracy,0.586,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,8,,accuracy,0.575,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,9,,accuracy,0.583,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,10,,accuracy,0.598,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,11,,accuracy,0.578,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,12,,accuracy,0.582,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,13,,accuracy,0.589,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,14,,accuracy,0.59,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,15,,accuracy,0.602,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,16,,accuracy,0.581,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,17,,accuracy,0.588,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,18,,accuracy,0.583,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,MLP,19,,accuracy,0.582,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,0,,accuracy,0.834,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,1,,accuracy,0.823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,2,,accuracy,0.825,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,3,,accuracy,0.828,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,4,,accuracy,0.823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,5,,accuracy,0.823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,6,,accuracy,0.825,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,7,,accuracy,0.823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,8,,accuracy,0.821,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,9,,accuracy,0.841,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,10,,accuracy,0.83,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,11,,accuracy,0.819,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,12,,accuracy,0.827,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,13,,accuracy,0.832,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,14,,accuracy,0.82,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,15,,accuracy,0.813,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,16,,accuracy,0.823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,17,,accuracy,0.822,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,18,,accuracy,0.819,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GCN,19,,accuracy,0.828,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,0,,accuracy,0.81,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,1,,accuracy,0.812,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,2,,accuracy,0.807,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,3,,accuracy,0.799,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,4,,accuracy,0.804,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,5,,accuracy,0.813,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,6,,accuracy,0.808,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,7,,accuracy,0.811,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,8,,accuracy,0.786,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,9,,accuracy,0.81,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,10,,accuracy,0.816,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,11,,accuracy,0.819,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,12,,accuracy,0.812,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,13,,accuracy,0.795,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,14,,accuracy,0.794,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,15,,accuracy,0.808,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,16,,accuracy,0.789,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,17,,accuracy,0.813,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,18,,accuracy,0.802,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GraphSAGE,19,,accuracy,0.81,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,0,,accuracy,0.833,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,1,,accuracy,0.814,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,2,,accuracy,0.823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,3,,accuracy,0.804,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,4,,accuracy,0.835,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,5,,accuracy,0.834,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,6,,accuracy,0.829,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,7,,accuracy,0.809,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,8,,accuracy,0.81,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,9,,accuracy,0.828,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,10,,accuracy,0.829,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,11,,accuracy,0.817,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,12,,accuracy,0.824,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,13,,accuracy,0.811,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,14,,accuracy,0.825,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,15,,accuracy,0.811,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,16,,accuracy,0.826,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,17,,accuracy,0.812,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,18,,accuracy,0.823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+public,GAT,19,,accuracy,0.806,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,0,accuracy,0.55,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,1,accuracy,0.582,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,2,accuracy,0.582,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,3,accuracy,0.571,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,4,accuracy,0.563,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,5,accuracy,0.569,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,6,accuracy,0.591,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,7,accuracy,0.616,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,8,accuracy,0.578,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,MLP,0,9,accuracy,0.598,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,0,accuracy,0.8,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,1,accuracy,0.808,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,2,accuracy,0.808,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,3,accuracy,0.799,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,4,accuracy,0.812,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,5,accuracy,0.785,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,6,accuracy,0.807,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,7,accuracy,0.809,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,8,accuracy,0.796,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GCN,0,9,accuracy,0.814,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,0,accuracy,0.761,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,1,accuracy,0.798,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,2,accuracy,0.785,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,3,accuracy,0.805,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,4,accuracy,0.794,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,5,accuracy,0.762,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,6,accuracy,0.788,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,7,accuracy,0.805,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,8,accuracy,0.789,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GraphSAGE,0,9,accuracy,0.772,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,0,accuracy,0.801,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,1,accuracy,0.83,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,2,accuracy,0.819,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,3,accuracy,0.823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,4,accuracy,0.756,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,5,accuracy,0.797,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,6,accuracy,0.806,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,7,accuracy,0.79,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,8,accuracy,0.804,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+random,GAT,0,9,accuracy,0.825,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/node
+links,GCN,0,0,roc_auc,0.9202063882417753,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,0,0,average_precision,0.9200484825335264,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,0,0,roc_auc,0.7132528471999683,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,0,0,average_precision,0.7112668061434666,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,0,0,roc_auc,0.7142430210745007,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,0,0,average_precision,0.7162620229832151,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,0,0,roc_auc,0.6334178281706268,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,0,0,average_precision,0.6649163697538929,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,0,0,roc_auc,0.8183985107784927,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,0,0,average_precision,0.8346368549282714,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,1,1,roc_auc,0.9284554367746976,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,1,1,average_precision,0.9343103429083228,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,1,1,roc_auc,0.7246200432795998,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,1,1,average_precision,0.7224047762299255,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,1,1,roc_auc,0.7256966323286369,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,1,1,average_precision,0.7276922192612918,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,1,1,roc_auc,0.6279952759704605,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,1,1,average_precision,0.6764286274712572,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,1,1,roc_auc,0.8226454565421687,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,1,1,average_precision,0.8417321690978735,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,2,2,roc_auc,0.9257621638359694,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,2,2,average_precision,0.9321135399312513,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,2,2,roc_auc,0.7053548603134709,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,2,2,average_precision,0.7041643161187755,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,2,2,roc_auc,0.7060731864515408,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,2,2,average_precision,0.7076504927701598,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,2,2,roc_auc,0.6236511131354667,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,2,2,average_precision,0.6764608720160739,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,2,2,roc_auc,0.8004241544815269,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,2,2,average_precision,0.8155508842507294,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,3,3,roc_auc,0.9129439129511141,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,3,3,average_precision,0.9199629421941953,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,3,3,roc_auc,0.7187636148907749,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,3,3,average_precision,0.7169725575239583,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,3,3,roc_auc,0.7192100932923823,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,3,3,average_precision,0.7197657676663842,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,3,3,roc_auc,0.6414958466706753,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,3,3,average_precision,0.6910675420653464,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,3,3,roc_auc,0.7803146232478424,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,3,3,average_precision,0.8033938154202424,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,4,4,roc_auc,0.9274544610033522,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,4,4,average_precision,0.9334679656217975,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,4,4,roc_auc,0.7136309135884262,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,4,4,average_precision,0.7109549141619896,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,4,4,roc_auc,0.7143888466814774,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,4,4,average_precision,0.714116259358843,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,4,4,roc_auc,0.6636523373504388,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,4,4,average_precision,0.713815939580938,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,4,4,roc_auc,0.8111630402298643,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,4,4,average_precision,0.8340349616870237,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,5,5,roc_auc,0.9224099751916436,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,5,5,average_precision,0.9237823005974899,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,5,5,roc_auc,0.7299957872602428,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,5,5,average_precision,0.7284997245516314,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,5,5,roc_auc,0.7308581386891537,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,5,5,average_precision,0.7322473071343885,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,5,5,roc_auc,0.6063428738086407,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,5,5,average_precision,0.6457807057451377,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,5,5,roc_auc,0.8254359465522146,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,5,5,average_precision,0.8470872345777503,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,6,6,roc_auc,0.9343460711700975,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,6,6,average_precision,0.9380265022174344,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,6,6,roc_auc,0.7295007003229766,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,6,6,average_precision,0.7256552851476477,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,6,6,roc_auc,0.7299777840988877,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,6,6,average_precision,0.7291260070291009,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,6,6,roc_auc,0.6578913257167959,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,6,6,average_precision,0.6937709256152164,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,6,6,roc_auc,0.7880883883209892,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,6,6,average_precision,0.8015418710961779,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,7,7,roc_auc,0.9249988297945119,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,7,7,average_precision,0.9304488807515572,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,7,7,roc_auc,0.7168048709353363,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,7,7,average_precision,0.7157349292074151,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,7,7,roc_auc,0.7174799894861538,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,7,7,average_precision,0.7189435108212179,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,7,7,roc_auc,0.6354629873005699,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,7,7,average_precision,0.6813148644719336,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,7,7,roc_auc,0.7881982076052555,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,7,7,average_precision,0.8112010141259935,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,8,8,roc_auc,0.925679349293736,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,8,8,average_precision,0.9250159855930928,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,8,8,roc_auc,0.710267923047287,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,8,8,average_precision,0.7059280662411591,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,8,8,roc_auc,0.7108260210492963,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,8,8,average_precision,0.7107093593223675,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,8,8,roc_auc,0.6787677916242093,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,8,8,average_precision,0.7146957289920045,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,8,8,roc_auc,0.7781632454659039,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,8,8,average_precision,0.8131077517850565,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,9,9,roc_auc,0.924332712824372,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,GCN,9,9,average_precision,0.9215843246740005,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,9,9,roc_auc,0.7133752686971833,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Common neighbours,9,9,average_precision,0.7115527107336883,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,9,9,roc_auc,0.7137875410922158,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Adamic-Adar,9,9,average_precision,0.7138541441385804,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,9,9,roc_auc,0.6027800481764597,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Preferential attachment,9,9,average_precision,0.6491812847863077,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,9,9,roc_auc,0.8325651984488476,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link
+links,Word cosine,9,9,average_precision,0.8454774879845314,cpu,2.8.0+cpu,2.6.1,experiment.json#/settings/link

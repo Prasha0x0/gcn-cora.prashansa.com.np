@@ -1,0 +1,15 @@
+{
+  "name": "What the citations know",
+  "short_name": "What the citations know",
+  "description": "An atlas of Cora papers. Follow one missed topic to see what a citation graph adds to words alone.",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#FAF3DF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

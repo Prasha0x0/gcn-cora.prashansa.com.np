@@ -1,0 +1,53 @@
+---
+import r from '../data/experiment.json';
+import Legend from './Legend.astro';
+import config, {means} from '../../site.config.mjs';
+import '../styles/film.css';
+import {existsSync,readFileSync} from 'node:fs';
+import {unpack,finder} from '../scene/data';
+import {timeline,graphGuess} from '../scene/timeline';
+const {film} = config;
+const manifest=JSON.parse(readFileSync('public/data/manifest.json','utf8'));
+const data=unpack(Uint8Array.from(readFileSync('public/data/opening.bin')).buffer,manifest.arrays,'opening.bin');
+const focus=finder(data);
+const stillHits=film.chapters.map(ch=>{
+ const state=timeline(ch.still);
+ return Array.from(data.topic).reduce((sum,topic,i)=>{
+ const guess=graphGuess(i,data.topic.length,focus,state)?data.GCN_prediction:data.MLP_prediction;
+ return sum+Number(data.split[i]===2&&guess[i]===topic);
+ },0);
+});
+const portraits = film.chapters.filter(c => existsSync('public/film/'+c.id+'-portrait.webp')).map(c=>c.id);
+---
+<section id="film" aria-labelledby="film-title" tabindex="0">
+  <div class="film-screen">
+    <div class="film-art" aria-hidden="true">
+      <picture class="film-poster">
+        <source media="(max-width: 650px) and (orientation:portrait)" srcset="/film/tall.webp"/>
+        <img src="/film/wide.webp" width="1440" height="900" alt="" fetchpriority="high"/>
+      </picture>
+      <div class="film-stills" data-portraits={portraits.join(' ')}></div>
+    </div>
+  <div class="film-copy"><p class="eyebrow">Cora / Citation atlas</p><h1 id="film-title">What the <br/>citations <em>know</em></h1>
+    <p class="hero-result">{means.words} with words alone. <br/>{means.graph} with citations.</p><p class="hero-source">Mean test accuracy · {means.runs} seeds</p>
+    {film.chapters.map((c,i)=><div class="film-cue" data-still-hits={stillHits[i]} hidden={i!==0}><h2>{c.title}</h2><p>{c.detail}</p></div>)}
+    <p class="counter"><strong data-correct>{r.tables.by_topic.MLP.confusion.reduce((n,row,i)=>n+row[i],0)}</strong> / {r.dataset.split_counts[2]} correct · seed {r.settings.export_seed}, one run</p>
+  </div>
+    <div class="transport">
+      <button hidden type="button" data-play aria-label="Pause film">Pause</button>
+      <div class="scrub" hidden>
+        <label for="film-time">Film position</label><output for="film-time">{film.chapters[0].label}</output>
+        <input type="range" id="film-time" min="0" max={film.duration} step=".01" value="0" aria-valuetext={'0 seconds, '+film.chapters[0].label}/>
+        <div class="marks" aria-hidden="true">{film.chapters.map(c=><span data-time={c.start}></span>)}</div>
+      </div>
+      {config.pages.story && <a href="#story">Skip to the story</a>}
+      <details class="transcript">
+        <summary>Read the film</summary>
+        <div class="reading" role="region" aria-label="Film transcript" tabindex="0">
+          {film.chapters.map(c=><section><h2>{c.title}</h2><p>{c.detail} {c.reading}</p></section>)}<Legend/>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/film';</script>

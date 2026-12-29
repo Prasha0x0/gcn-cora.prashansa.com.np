@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Results from '../components/Results.astro';
+import TopicPlates from '../components/TopicPlates.astro';
+import Table from '../components/DataTable.astro';
+import r from '../data/experiment.json';
+---
+<Base title="Evidence"><article class="reader"><p class="eyebrow">Cora / Measurements</p><h1>Evidence</h1><p class="lead">Where words suffice, and where the graph helps.</p>
+<figure><svg viewBox="0 0 450 218" class="comparison" role="img" aria-label="Public and random split mean test accuracy. Exact values follow in the tables.">{Object.entries(r.tables.public).map(([k,v],i)=><g transform={`translate(0,${i*50+6})`}><text y="23">{k}</text><rect x="110" width={v.mean*300} height="12"/><rect class="random-bar" x="110" y="16" width={r.tables.random[k as keyof typeof r.tables.random].mean*300} height="8"/></g>)}</svg><figcaption>Mean test accuracy on a common zero-to-one scale. Upper bar: public split. Lower outline: fresh splits.</figcaption></figure>
+<Results/><h2>Seven constellations</h2><p>I centre each plate on one recorded topic. The ring locates the paper with the most citations inside that topic. From it I trace up to two new links per paper, in index order, to show a small part of the network. Accuracy here comes from the saved run with seed {r.settings.export_seed}.</p><TopicPlates/><h2>Inside the test set</h2><Table caption={`Correct by topic, seed ${r.settings.export_seed}`} headings={['True topic','MLP (%)','GCN (%)']} rows={r.dataset.topics.map((t,i)=>[t.replaceAll('_',' '),...(['MLP','GCN'] as const).map(m=>(100*r.tables.by_topic[m].accuracy[i]).toFixed(1))])}/>
+{(['MLP','GCN'] as const).map(m=><details><summary>{m} confusion matrix</summary><Table caption={'True topic in rows, predicted topic in columns (label order)'} headings={['Topic',...r.dataset.topics.map((_,i)=>String(i))]} rows={r.tables.by_topic[m].confusion.map((row,i)=>[i+' '+r.dataset.topics[i].replaceAll('_',' '),...row])}/></details>)}</article></Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Film from '../components/Film.astro';
+import Legend from '../components/Legend.astro';
+import r from '../data/experiment.json';
+const {dataset:d,tables:t}=r;
+const pct=(n:number)=>(n*100).toFixed(1)+'%';
+---
+<Base><Film/><article id="story" class="atlas-reader"><header class="section-intro"><p class="eyebrow">Field notes / Cora</p><h2>Reading a citation atlas</h2><p>I wanted to know how much of a paper’s topic lives in its words, and how much I could learn from the company it keeps.</p></header>
+<section><aside>Plate I · The sample</aside><div><h3>Start with {d.split_counts[0]} labels</h3><p>Each mark on the chart stands for one of {d.papers.toLocaleString('en-US')} papers. The public split gives the model a handful of labelled examples in each topic. I use {d.split_counts[1]} other papers to choose a checkpoint and reserve {d.split_counts[2]} for the test.</p><Legend/></div></section>
+<section><aside>Plate II · Vocabulary</aside><div><h3>A paper on its own</h3><p>A paper arrives as {d.features.toLocaleString('en-US')} word features. The MLP reads those features alone. Paper {t.example.paper} lands in the wrong topic. Its number is an index in the graph. This data has no titles.</p></div></section>
+<div class="facing atlas-band">{[['words','Words alone','MLP'],['graph','Words and citations','GCN']].map(([id,title,model])=><figure><img loading="lazy" src={'/plates/'+id+'.svg'} width="640" height="340" alt={title+' · papers marked by predicted topic'}/><figcaption><h3>{title}</h3><p>{model} · aligned projection</p></figcaption></figure>)}</div>
+<p class="plate-note">I kept the viewing angle and scale fixed across this pair. Each mark is the same paper in both maps. Nearby groups can change shape when citations enter the model.</p>
+<figure class="spread-plate atlas-band"><img src="/film/shells.webp" width="1200" height="750" loading="lazy" alt="A brass finder on the selected paper with paths to its first and second neighbours"/><figcaption>Paper {t.example.paper} · {t.example.topic.replaceAll('_',' ')}<span>Solid paths · two graph layers</span></figcaption></figure>
+<section><aside>Plate III · Neighbours</aside><div><h3>Listen twice</h3><p>A graph convolution gathers information from a paper and its neighbours. A second layer reaches neighbours of those neighbours. In Cora, {pct(d.same_topic_fraction)} of links join papers in the same topic. A citation can help even when the words are ambiguous.</p><a href="/lab/">Walk the neighbours of paper {t.example.paper}</a></div></section>
+<section><aside>Plate IV · Comparison</aside><div><h3>Four ways to read the same papers</h3><p>On the public split the MLP averages {pct(t.public.MLP.mean)} accuracy. The GCN reaches {pct(t.public.GCN.mean)}. GraphSAGE aggregates neighbours and GAT learns attention weights. The differences between graph models depend on which papers carry labels.</p><a href="/evidence/">Explore the seven topic plates and both splits</a></div></section>
+<section><aside>Plate V · Missing lines</aside><div><h3>Cover a link and look for it again</h3><p>I keep some real links out of training. Ranking every candidate restores {t.recovery.test.top_10} of {t.recovery.test.links} hidden test links within the first ten places from either end. The lab distinguishes those known links from unchecked suggestions.</p></div></section>
+<figure class="spread-plate atlas-band recovery"><img loading="lazy" src="/plates/recoveries.svg" width="640" height="340" alt="Curved gold paths join both ends of test citations recovered in the first ten candidates"/><figcaption>Recovered citations<span>{t.recovery.test.top_10} arcs · seed {r.settings.export_seed} · ranks from either end</span></figcaption></figure>
+<section><aside>Plate VI · Limits</aside><div><h3>Where the map ends</h3><p>Cora is a small, old collection. Years of work on one public split make different models look alike. Neither this split nor the distances between far groups in the atlas tell us how a model would read a new field.</p><a href="/paper/">Read the methods and download the paper</a></div></section>
+</article></Base>

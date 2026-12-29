@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#FAF3DF, #0D2034);
+  --ink: light-dark(#0D2034, #FAF3DF);
+  --muted: light-dark(#495759, #bdcbd0);
+  --line: light-dark(#8c8370, #678190);
+  --film-ground: #0D2034;
+  --film-text: #FAF3DF;
+  --accent: light-dark(#734710, #EABA68);
+  --font: Manrope, system-ui, sans-serif;
+  --display: Newsreader, Georgia, serif;
+  --class-1: #78C7F0;
+  --class-2: #FAC879;
+  --class-3: #B0DC91;
+  --class-4: #F18C83;
+  --class-5: #C6B6F7;
+  --class-6: #57D4C4;
+  --class-7: #F3ABCE;
+}

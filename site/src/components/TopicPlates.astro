@@ -1,0 +1,7 @@
+---
+import r from '../data/experiment.json';
+const {topics,topic_counts}=r.dataset;
+---
+<div class="topic-atlas">
+{topics.map((topic,i)=><figure><img loading="lazy" src={'/plates/topic-'+i+'.svg'} alt={'Recorded '+topic.replaceAll('_',' ')+' papers in the graph layout'} width="640" height="340"/><figcaption><h3>{topic.replaceAll('_',' ')}</h3><p>{topic_counts[i]} papers · {Math.round(1000*r.tables.by_topic.GCN.accuracy[i])/10}% correct on this topic’s test papers</p></figcaption></figure>)}
+</div>

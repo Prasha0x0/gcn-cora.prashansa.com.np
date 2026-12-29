@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "byte_order": "little",
+  "files": {
+    "opening.bin": {
+      "bytes": 80690,
+      "sha256": "f37fee53592e2715c2f8d370f4927b29ba4314785e78051f57971f4e357b2a50"
+    },
+    "lab.bin": {
+      "bytes": 338276,
+      "sha256": "67a4855f83e2a9cac17d28fb54fc8411b9397ea66164182ff9db33c124069e07"
+    }
+  },
+  "arrays": {
+    "topic": {
+      "name": "topic",
+      "file": "opening.bin",
+      "type": "|u1",
+      "shape": [
+        2708
+      ],
+      "offset": 0,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/topic",
+      "sha256": "1abd151ea244b2a84fccb0acae08d6b3bb90418c42adce4dd36afbed0a3edb3a"
+    },
+    "degree": {
+      "name": "degree",
+      "file": "opening.bin",
+      "type": "<u2",
+      "shape": [
+        2708
+      ],
+      "offset": 2708,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/degree",
+      "sha256": "31acb712ad793ed76570864e58d752b099c7db6e527d27eadb02e0376f604d74"
+    },
+    "neighbours": {
+      "name": "neighbours",
+      "file": "opening.bin",
+      "type": "<u2",
+      "shape": [
+        10556
+      ],
+      "offset": 8124,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/neighbours",
+      "sha256": "c40e265d5ee279bf10eab14bc6f49262b0bb2efa373d9ceb58b3e1e11b086d6c"
+    },
+    "offsets": {
+      "name": "offsets",
+      "file": "opening.bin",
+      "type": "<u2",
+      "shape": [
+        2709
+      ],
+      "offset": 29236,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/offsets",
+      "sha256": "e5cc55bbcdda006492ec08d33a1667b16f7ce4b764f0de5d23afb820972acf18"
+    },
+    "split": {
+      "name": "split",
+      "file": "opening.bin",
+      "type": "|u1",
+      "shape": [
+        2708
+      ],
+      "offset": 34654,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/split",
+      "sha256": "c1fb14f0ba9835967d4ca86adda2fea44f61620928c46e348386619e14921460"
+    },
+    "MLP_prediction": {
+      "name": "MLP_prediction",
+      "file": "opening.bin",
+      "type": "|u1",
+      "shape": [
+        2708
+      ],
+      "offset": 37362,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/MLP_prediction",
+      "sha256": "bcc5873a2402a9163eaaaaa6a7d7edbf9a67a25b3c4face8c3eff657b669553a"
+    },
+    "MLP_probability": {
+      "name": "MLP_probability",
+      "file": "lab.bin",
+      "type": "<f4",
+      "shape": [
+        2708,
+        7
+      ],
+      "offset": 0,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/MLP_probability",
+      "sha256": "c92b058ba2476e10fda30fc8ff7ec2a2fdb1ea4d1106d7f4c55b230391a508f1"
+    },
+    "GCN_prediction": {
+      "name": "GCN_prediction",
+      "file": "opening.bin",
+      "type": "|u1",
+      "shape": [
+        2708
+      ],
+      "offset": 40070,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/GCN_prediction",
+      "sha256": "4cf378a04c6c3e417d00d9ed99e7d2bfc3136a6afc1507844ba31bfe967b9cff"
+    },
+    "GCN_probability": {
+      "name": "GCN_probability",
+      "file": "lab.bin",
+      "type": "<f4",
+      "shape": [
+        2708,
+        7
+      ],
+      "offset": 75824,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/GCN_probability",
+      "sha256": "964648d0590ac64af675f27f329bd1c5910aed3937c421abc3618cefc0075518"
+    },
+    "GraphSAGE_prediction": {
+      "name": "GraphSAGE_prediction",
+      "file": "opening.bin",
+      "type": "|u1",
+      "shape": [
+        2708
+      ],
+      "offset": 42778,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/GraphSAGE_prediction",
+      "sha256": "a9a5e9b5d498f6d001123e40482123f61f920c14330dcbbe3bb332c327cbe7b6"
+    },
+    "GraphSAGE_probability": {
+      "name": "GraphSAGE_probability",
+      "file": "lab.bin",
+      "type": "<f4",
+      "shape": [
+        2708,
+        7
+      ],
+      "offset": 151648,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/GraphSAGE_probability",
+      "sha256": "e8cd5f4f9c6fc7d72659408436b74cde8308baf4863aca867f3e366ea2c8a470"
+    },
+    "GAT_prediction": {
+      "name": "GAT_prediction",
+      "file": "opening.bin",
+      "type": "|u1",
+      "shape": [
+        2708
+      ],
+      "offset": 45486,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/GAT_prediction",
+      "sha256": "69458a0c18dc3f6a93f218ce7715063aa51ff0edf8696f786071531949313d66"
+    },
+    "GAT_probability": {
+      "name": "GAT_probability",
+      "file": "lab.bin",
+      "type": "<f4",
+      "shape": [
+        2708,
+        7
+      ],
+      "offset": 227472,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/GAT_probability",
+      "sha256": "b6ec1f8ef405c5be22ce45e4ffd4f837c98df393842fd2f0bd1202dfd3973607"
+    },
+    "layout_words": {
+      "name": "layout_words",
+      "file": "opening.bin",
+      "type": "<i2",
+      "shape": [
+        2708,
+        3
+      ],
+      "offset": 48194,
+      "scale": 3.051850947599719e-05,
+      "source": "results/experiment.json#/arrays/layout_words",
+      "sha256": "0c2dba7259d28d246b3c809f8912d3b86de13dffe629c4413d6da1d4a6ee4580"
+    },
+    "layout_graph": {
+      "name": "layout_graph",
+      "file": "opening.bin",
+      "type": "<i2",
+      "shape": [
+        2708,
+        3
+      ],
+      "offset": 64442,
+      "scale": 3.051850947599719e-05,
+      "source": "results/experiment.json#/arrays/layout_graph",
+      "sha256": "f7ed1d0c5f6b8f53e74cc8d86a516f78759da0f16e31a629002ba0c278e6fe66"
+    },
+    "suggestions": {
+      "name": "suggestions",
+      "file": "lab.bin",
+      "type": "<u2",
+      "shape": [
+        2708,
+        5
+      ],
+      "offset": 303296,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/suggestions",
+      "sha256": "895b06927b89162e05932b5b167c7553babeaaab75ce6a12ed79570b8561fb25"
+    },
+    "hidden_links": {
+      "name": "hidden_links",
+      "file": "lab.bin",
+      "type": "<u2",
+      "shape": [
+        790,
+        5
+      ],
+      "offset": 330376,
+      "scale": 1,
+      "source": "results/experiment.json#/arrays/hidden_links",
+      "sha256": "1845b777b82b67036f535ffc35bdc81bda7e66a9f168b95f4662e7403a8e14ab"
+    }
+  }
+}

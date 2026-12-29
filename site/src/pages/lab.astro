@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Table from '../components/DataTable.astro';
+import Legend from '../components/Legend.astro';
+import r from '../data/experiment.json';
+import {readFileSync} from 'node:fs';
+import {unpack} from '../scene/data';
+import {record,models} from '../scene/record';
+const dir='public/data/', manifest=JSON.parse(readFileSync(dir+'manifest.json','utf8'));
+const d=Object.assign({},...Object.keys(manifest.files).map(file=>{const b=Uint8Array.from(readFileSync(dir+file));return unpack(b.buffer,manifest.arrays,file)}));
+const sample=record(d,r.tables.example.paper,r.dataset.topics);
+---
+<Base title="Pick a paper"><article class="reader lab"><p class="eyebrow">Cora / Field instrument</p><h1>Pick a paper</h1><p class="lead">Select a mark or enter a paper number. Follow its citation neighbours and compare the four saved answers.</p>
+<figure id="closed-plate" class="spread-plate"><img loading="lazy" src="/film/rest.webp" width="1200" height="750" alt="The graph map with seven labelled topic groups"/><figcaption>Graph convolution · aligned topic map</figcaption></figure>
+<button hidden id="open-chart">Open interactive atlas</button><span id="load-status" role="status"></span>
+<div id="instrument" hidden><div class="lab-controls"><form id="lookup"><label>Paper number <input id="paper-id" type="number" min="0" max={r.dataset.papers-1} value={sample.id} required/></label><button>Find paper</button></form>
+<button data-case="rescued">Graph saves the paper</button><button data-case="miss">All models miss</button><button data-case="degree">Most links</button></div>
+<label>Show papers <select id="filter"><option value="">All papers</option>{models.map(m=><option value={m}>{m} test mistakes</option>)}</select></label>
+<section class="route-desk" aria-labelledby="route-title"><div><h2 id="route-title">Walk the citations</h2><p>Each citation neighbour you choose extends your walk. Choosing a paper elsewhere starts a new one.</p><p id="walk" aria-live="polite"></p><button id="clear-walk" type="button">Start here again</button></div>
+<form id="distance"><label for="destination">Shortest path from paper <span id="origin">{sample.id}</span> to</label><input required id="destination" type="number" min="0" max={r.dataset.papers-1} value={sample.neighbours[0]}/><button>Trace shortest path</button><p id="path-result" role="status"></p></form></section>
+<figure><canvas id="map" width="760" height="450" aria-label="GCN map, also available as a paper table below"></canvas><figcaption>GCN guesses on the aligned graph map. Solid lines reach citation neighbours. Gold dashed arcs mark unchecked suggestions. Dotted teal arcs show recovered links. A thick gold line follows your walk. An ivory dashed line traces the shortest path.</figcaption></figure>
+<div class="lab-controls"><label>Rotation <input id="rotation" type="range" min="-180" max="180" value="0"/></label><label>Tilt <input id="tilt" type="range" min="-90" max="90" value="0"/></label><label>Zoom <input id="zoom" type="range" min="1" max="4" step=".1" value="1"/></label></div>
+<details id="directory"><summary>Browse papers in a table</summary><div id="catalog"></div><button id="prev">Previous papers</button> <button id="next">Next papers</button></details></div>
+<Legend/><section id="record"><p class="eyebrow">Saved predictions · seed {r.settings.export_seed}</p><h2 id="paper-heading" tabindex="-1">Paper {sample.id}</h2><p id="truth">True topic: {sample.topic} · {r.dataset.split_names[d.split[sample.id]]} split</p>
+<Table caption="Probability of each model’s predicted topic" headings={['Model','Answer','Probability','Result']} rows={sample.answers}/>
+<h3>Citation neighbours</h3><div id="neighbours">{sample.neighbours.map(i=>'Paper '+i+' · '+r.dataset.topics[d.topic[i]].replaceAll('_',' ')).join(', ')}</div>
+<h3>Suggested, not checked</h3><p>These candidates exclude all existing links and the selected paper.</p><div id="suggestions">{sample.suggestions.map(i=>'Paper '+i).join(', ')}</div>
+<h3>Recovered hidden links</h3><p>Links ranked in the first fifty from either end. The two ranks start from opposite papers.</p><div id="recovered">{sample.recovered.length?sample.recovered.map(x=>`Paper ${x.paper} · ${x.split} · ranks ${x.from} and ${x.back}`).join(', '):'None for this paper.'}</div></section></article></Base>
+<script>import '../scripts/lab';</script>

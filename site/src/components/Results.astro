@@ -1,0 +1,13 @@
+---
+import r from '../data/experiment.json';
+import Table from './DataTable.astro';
+const {tables:t,seeds}=r;
+const pair=(x:{mean:number,sd:number},p=100)=>[x.mean,x.sd].map(v=>(p*v).toFixed(p===100?1:4)).join(' ± ');
+---
+<h2>What changes across runs?</h2>
+<p>I held the public split fixed and changed the initial weights. Then I drew new training, validation and test sets of the same sizes. The second experiment also changes which papers the model learns from. Each spread below is a population standard deviation.</p>
+{(['public','random'] as const).map(key=><Table caption={key==='public'?`Fixed public split · ${seeds.public.length} model seeds`:`Fresh splits · ${seeds.random.length} runs`} headings={['Model','Test accuracy (%) ± SD (pp)']} rows={Object.entries(t[key]).map(([model,x])=>[model,pair(x)])}/>)}
+<section class="print-part"><h2>Looking for missing citations</h2><p>I hid links, trained a fresh encoder and ranked pairs by their embedding dot product. Every baseline saw the same held-out pairs. Neighbour counts and degrees used training links only. Word cosine used the papers’ word vectors. Training non-links exclude all known links and reserved evaluation pairs.</p>
+<Table caption={`Held-out links · ${seeds.links.length} seeds · mean ± SD`} headings={['Method','ROC AUC','Average precision']} rows={Object.entries(t.links).map(([model,x])=>[model,pair(x.roc_auc,1),pair(x.average_precision,1)])}/>
+<p>The test pairs contain equal numbers of links and random non-links. Missing pairs are much more common in a real search. Average precision here makes discovery look easier.</p>
+<p>When I ranked all candidates with seed {r.settings.export_seed}, {t.recovery.test.top_10} of {t.recovery.test.links} hidden test links appeared in the first ten from either end. The first fifty recovered {t.recovery.test.top_50}.</p></section>

@@ -1,0 +1,5 @@
+---
+import r from '../data/experiment.json';
+const marks=['●','○','+','▲','■','◆','✶'];
+---
+<ul class="legend" aria-label="Topic marks">{r.dataset.topics.map((t,i)=><li><b aria-label={r.dataset.marks[i]}>{marks[i]}</b> {t.replaceAll('_',' ')}</li>)}</ul>
