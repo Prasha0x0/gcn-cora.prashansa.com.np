@@ -46,7 +46,16 @@ export function instrument(
   ) {
     const el = svg(
       "text",
-      { x, y, "font-size": size, "letter-spacing": spacing },
+      {
+        x,
+        y,
+        "font-size": size,
+        "letter-spacing": spacing,
+        stroke: "var(--shade)",
+        "stroke-width": 4,
+        "stroke-linejoin": "round",
+        "paint-order": "stroke",
+      },
       group,
     );
     el.textContent = text;
@@ -155,8 +164,8 @@ export function instrument(
         y1: from[1],
         x2: to[0],
         y2: to[1],
-        stroke: step === 1 ? "var(--gold)" : "var(--ink)",
-        "stroke-opacity": step === 1 ? 0.9 : 0.55,
+        stroke: step === 1 ? "var(--gold)" : "#b6c6d2",
+        "stroke-opacity": step === 1 ? 0.9 : 0.72,
         "stroke-width": step === 1 ? 1.7 : 0.8,
       },
       g,

@@ -10,7 +10,7 @@ const night = result.dataset.colors;
 const lerp = THREE.MathUtils.lerp;
 const vertex = `
 attribute float mark, weight, mistake;
-uniform float size, errorAmount, lensRadius;
+uniform float size, errorAmount, lensRadius, finderFocus, pixelRatio;
 uniform vec2 lensCentre, viewport;
 varying vec3 ink;
 varying float glyph, error, pointSize;
@@ -23,9 +23,12 @@ void main(){
   float magnify=1.+.42*pow(max(0.,1.-radial*radial),2.)*step(1.,lensRadius);
   gl_Position.xy+=(magnify-1.)*offset*2./viewport*gl_Position.w;
   pointSize=clamp(size*weight*magnify/pow(max(.16,-eye.z),1.35),2.,72.);
+  // Cap even the closest stars while the finder is in view.
+  pointSize=mix(pointSize,min(pointSize*.32,4.*pixelRatio),finderFocus);
   gl_PointSize=pointSize;
 }`;
 const fragment = `
+uniform float finderFocus;
 varying vec3 ink;
 varying float glyph,error,pointSize;
 void main(){
@@ -40,7 +43,9 @@ void main(){
  if(error>.01 && cos(3.*a)>-.57)d=min(d,abs(r-.78)-.084*error);
  float edge=1.-smoothstep(-1./pointSize,1./pointSize,d);
  float halo=.52*exp(-4.2*r*r)*(1.-smoothstep(.72,1.,r));
- float alpha=max(edge,halo);
+ float softStar=.20*exp(-4.2*r*r)*(1.-smoothstep(.65,1.,r));
+ float alpha=mix(max(edge,halo),softStar,finderFocus);
+ edge*=1.-finderFocus;
  if(alpha<.01)discard;
  gl_FragColor=vec4(mix(ink,vec3(1.,.96,.85),.28*edge),alpha);
  #include <colorspace_fragment>
@@ -141,6 +146,8 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
     uniforms: {
       size: { value: 8 },
       errorAmount: { value: 0 },
+      finderFocus: { value: 0 },
+      pixelRatio: { value: 1 },
       lensCentre: { value: new THREE.Vector2() },
       viewport: { value: new THREE.Vector2() },
       lensRadius: { value: 0 },
@@ -394,10 +401,12 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
       material.uniforms.size.value =
         pixel * (phone ? 7.4 : 11.4) * (1 + 0.55 * s.mix);
       material.uniforms.errorAmount.value = s.errors;
+      material.uniforms.finderFocus.value = s.focus;
+      material.uniforms.pixelRatio.value = pixel;
       if (count) count.textContent = String(hits);
       grid.rotation.set(0.23, -0.13 + s.turn, 0.3);
-      grid.material.uniforms.opacity.value = 0.24 * (1 - 0.6 * s.focus);
-      net.material.opacity = s.edges * 0.034;
+      grid.material.uniforms.opacity.value = 0.24 * lerp(1, 0.09, s.focus);
+      net.material.opacity = s.edges * 0.034 * (1 - s.focus);
       bones.forEach((line) => (line.material.opacity = s.edges * 0.65));
 
       renderer.render(world, camera);
