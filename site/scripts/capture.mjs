@@ -117,7 +117,7 @@ await withBrowser(
       const fps = 24;
       try {
         for (let i = 0; i < Math.round(length * fps); i++)
-          await sharp(await frame(start + (film.poster.card - start) * (1 - Math.cos(2 * Math.PI * i / (length * fps))) / 2))
+          await sharp(await frame(start + film.duration * i / (length * fps)))
             .png()
             .toFile(join(temp, String(i).padStart(4, '0') + '.png'));
         const input = [

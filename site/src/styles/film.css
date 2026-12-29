@@ -320,23 +320,13 @@ body:has(#film) footer {
   outline-offset: 2px;
 }
 #film {
+  color-scheme: dark;
   --shade: var(--film-ground);
   --gold: #eaba68;
   --overlay-ink: #faf3df;
 }
-:root[data-theme="light"] #film {
-  --shade: #faf3df;
-  --gold: #815015;
-  --overlay-ink: #0d2034;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) #film {
-    --shade: #faf3df;
-    --gold: #815015;
-    --overlay-ink: #0d2034;
-  }
-}
 body:has(#film) .mast[data-film-header]:not([data-past]) {
+  color-scheme: dark;
   color: var(--ink);
   background: var(--paper);
   border-color: var(--line);
@@ -468,14 +458,6 @@ body:has(#film) .mast[data-film-header]:not([data-past]) {
     font-size: 1rem;
   }
 }
-:root[data-theme="light"] .film-art :is(picture, .film-stills) img {
-  filter: invert(1) hue-rotate(177deg);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .film-art :is(picture, .film-stills) img {
-    filter: invert(1) hue-rotate(177deg);
-  }
-}
 [hidden] {
   display: none !important;
 }
@@ -493,7 +475,7 @@ body:has(#film) .mast[data-film-header]:not([data-past]) {
   filter: blur(15px);
   pointer-events: none;
 }
-:root[data-card] .engraving > text,
+:root[data-card] .engraving > text:first-of-type,
 :root[data-card] .engraving > g > text[letter-spacing] {
   visibility: hidden;
 }

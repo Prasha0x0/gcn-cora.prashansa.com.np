@@ -21,10 +21,12 @@ test("camera and prediction sweep loop independently of seek order", () => {
   const saved = timeline(12);
   timeline(3);
   assert.deepEqual(timeline(12), saved);
-  assert.deepEqual(timeline(0), timeline(24));
+  assert.deepEqual(timeline(0), timeline(26));
   for (const [time, model] of [
-    [0, "MLP"],
-    [20, "GCN"],
+    [0, "GCN"],
+    [2, "GCN"],
+    [5, "MLP"],
+    [21, "GCN"],
   ]) {
     const count = d.topic.reduce(
       (n, y, i) =>

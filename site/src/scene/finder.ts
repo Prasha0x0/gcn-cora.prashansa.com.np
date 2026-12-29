@@ -53,16 +53,28 @@ export function instrument(
     return el;
   }
   // The brass rim has a bevel, a divided limb, and a fixed inner crosshair.
-  ring(166, {
-    fill: "var(--shade)",
-    "fill-opacity": 0.89,
-    stroke: "#7b633e",
-    "stroke-width": 7,
+  const defs = svg("defs", {}, group);
+  const glass = svg(
+    "radialGradient",
+    { id: "finder-glass", cx: ".43", cy: ".35", r: ".68" },
+    defs,
+  );
+  for (const [offset, opacity] of [
+    [0, 0.02],
+    [0.72, 0.06],
+    [0.9, 0.2],
+    [1, 0.48],
+  ])
+    svg(
+      "stop",
+      { offset, "stop-color": "#8db8be", "stop-opacity": opacity },
+      glass,
+    );
+  ring(144, {
+    fill: "url(#finder-glass)",
+    stroke: "#594632",
+    "stroke-width": 3,
   });
-  ring(170, { stroke: "var(--gold)", "stroke-width": 1.4 });
-  ring(163, { stroke: "var(--gold)", "stroke-width": 1.5 });
-  ring(148, { stroke: "var(--gold)", "stroke-width": 0.8 });
-  ring(145, { stroke: "var(--gold)", "stroke-opacity": 0.5 });
   let ticks = "";
   for (let i = 0; i < 180; i++) {
     const a = (Math.PI * i) / 90;
@@ -72,7 +84,7 @@ export function instrument(
       "L" +
       polar(162, a);
   }
-  svg("path", { d: ticks, stroke: "var(--gold)", "stroke-width": 1 }, group);
+  svg("path", { d: ticks, stroke: "#38291e", "stroke-width": 1.5 }, group);
   for (let i = 0; i < 12; i++) {
     const [x, y] = polar(136, (i * Math.PI) / 6);
     textAt(x, y + 2, 6.8, String(i * 30), 0.6);
@@ -118,7 +130,16 @@ export function instrument(
       .filter((j) => parents.find((q) => neighbours(d, j).includes(q)) === p)
       .sort((a, b) => a - b),
   );
-  const reveal: { node: Element; step: number; fraction: number }[] = [];
+  const reveal: {
+    line: Element;
+    tip: Element;
+    node: Element;
+    id: number;
+    from: number[];
+    to: number[];
+    step: number;
+    fraction: number;
+  }[] = [];
   function branch(
     id: number,
     from: number[],
@@ -127,7 +148,7 @@ export function instrument(
     fraction: number,
   ) {
     const g = svg("g", {}, group);
-    svg(
+    const line = svg(
       "line",
       {
         x1: from[0],
@@ -171,7 +192,8 @@ export function instrument(
       );
       tag.textContent = String(id);
     }
-    reveal.push({ node: g, step, fraction });
+    const tip = svg("circle", { r: 2.8, fill: "#fff3c2" }, g);
+    reveal.push({ line, tip, node, id, from, to, step, fraction });
   }
   let cursor = 0,
     seen = 0;
@@ -204,6 +226,7 @@ export function instrument(
     first: number,
     second: number,
     correct: boolean,
+    seconds: number,
   ) => {
     group.setAttribute("display", focus > 0.015 ? "inline" : "none");
     if (focus <= 0.015) return;
@@ -222,20 +245,25 @@ export function instrument(
     detail.textContent = correct
       ? "GCN   /   CORRECTED"
       : "MLP   /   TEST ERROR";
-    reveal.forEach(({ node, step, fraction }) =>
+    reveal.forEach(({ line, tip, node, id, from, to, step, fraction }) => {
+      const sweep = step === 1 ? first : second;
+      const u = Math.max(0, Math.min(1, (sweep - 0.72 * fraction) / 0.28));
+      const px = from[0] + (to[0] - from[0]) * u,
+        py = from[1] + (to[1] - from[1]) * u;
+      line.setAttribute("x2", String(px));
+      line.setAttribute("y2", String(py));
+      line.setAttribute("opacity", u > 0 ? "1" : "0");
+      // The returning first-hop light meets the central paper at its correction.
+      const inward = step === 1 && seconds >= 12.4 && seconds < 13;
+      const back = Math.min(1, (seconds - 12.4) / 0.6);
+      tip.setAttribute("cx", String(inward ? to[0] * (1 - back) : px));
+      tip.setAttribute("cy", String(inward ? to[1] * (1 - back) : py));
+      tip.setAttribute("opacity", inward || (u > 0 && u < 1) ? "1" : "0");
+      node.setAttribute("opacity", u === 1 ? "1" : ".32");
       node.setAttribute(
-        "opacity",
-        String(
-          Math.min(
-            1,
-            Math.max(
-              0,
-              ((step === 1 ? first : second) - fraction) *
-                (step === 1 ? parents.length : seen),
-            ),
-          ),
-        ),
-      ),
-    );
+        "fill",
+        u === 1 ? palette[d.MLP_prediction[id]] : "#c1c9c9",
+      );
+    });
   };
 }

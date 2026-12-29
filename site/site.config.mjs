@@ -8,17 +8,20 @@ export const means = {
   runs: result.seeds.public.length,
 };
 const chapters = [
+  ["answer", 0, "Constellations", "Seven topics in the sky",
+    "Each star is a paper. The bright lines join papers on the same topic.",
+    "This is the finished citation map. Watch the groups scatter as I take the links away."],
   [
     "words",
-    0,
+    2,
     "Words",
     "A paper, read alone",
-    `Each paper starts with its words. A mark gives the topic the word model chose.`,
+    `Now take away the links. A mark gives the topic the word model chose.`,
     `Each mark is a paper, shaped and coloured by its predicted topic. I use the saved predictions from seed ${s.export_seed}.`,
   ],
   [
     "finder",
-    4,
+    6,
     "Finder",
     "Find a missed paper",
     `Follow paper ${t.example.paper} into the finder.`,
@@ -26,7 +29,7 @@ const chapters = [
   ],
   [
     "shells",
-    7,
+    9,
     "Neighbours",
     "Two steps from here",
     `I trace ${t.example.first} direct neighbours, then ${t.example.second} more papers one link further out.`,
@@ -34,7 +37,7 @@ const chapters = [
   ],
   [
     "graph",
-    13,
+    15,
     "Graph",
     "Bring the citations in",
     `I draw the ${d.links.toLocaleString("en-US")} distinct links and move each paper to its graph position.`,
@@ -42,17 +45,16 @@ const chapters = [
   ],
   [
     "rest",
-    19,
+    21,
     "Topics",
     "Read the constellations",
     `The graph model averages ${means.graph} on the public split across ${means.runs} seeds. Broken circles show this run’s remaining mistakes.`,
-    "Each constellation traces real links within one recorded topic. I start at the paper with the most links within its topic and follow them breadth first, in paper index order, up to twelve papers with at most two new branches per paper. The fine underprint keeps every link. Long distances between groups in t-SNE have no exact meaning. In the last two seconds the chart returns to words alone.",
+    "Each constellation traces real links within one recorded topic. I start at the paper with the most links within its topic and follow them breadth first, in paper index order, up to twelve papers with at most two new branches per paper. The fine underprint keeps every link. Long distances between groups in t-SNE have no exact meaning. The sky turns back to the opening view.",
   ],
-  ["return",22,"Return","Back to words alone","The links fade. Each paper takes back its word-model guess.","I reverse the interpolation. The counter again follows the predictions on screen."],
 ].map(([id, start, label, title, detail, reading]) => ({
   id: String(id),
   start: Number(start),
-  still: { finder: 6.8, shells: 12, graph: 16.5, return: 23.5 }[String(id)] ?? Number(start),
+  still: { words: 4.8, finder: 8.8, shells: 14, graph: 18.5 }[String(id)] ?? Number(start),
   label: String(label),
   title: String(title),
   detail: String(detail),
@@ -101,9 +103,9 @@ export default {
   },
   pages: { story: true, lab: true, evidence: true, paper: true, about: true },
   film: {
-    duration: 24,
+    duration: 26,
     chapters,
-    poster: { wide: 0, tall: 0, og: 20, card: 11.8 },
-    loop: { start: 6, length: 7 },
+    poster: { wide: 0, tall: 0, og: 0, card: 0 },
+    loop: { start: 0, length: 7 },
   },
 };

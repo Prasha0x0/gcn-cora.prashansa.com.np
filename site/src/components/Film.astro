@@ -31,7 +31,7 @@ const portraits = film.chapters.filter(c => existsSync('public/film/'+c.id+'-por
   <div class="film-copy"><p class="eyebrow">Cora / Citation atlas</p><h1 id="film-title">What the <br/>citations <em>know</em></h1>
     <p class="hero-result">{means.words} with words alone. <br/>{means.graph} with citations.</p><p class="hero-source">Mean test accuracy · {means.runs} seeds</p>
     {film.chapters.map((c,i)=><div class="film-cue" data-still-hits={stillHits[i]} hidden={i!==0}><h2>{c.title}</h2><p>{c.detail}</p></div>)}
-    <p class="counter"><strong data-correct>{r.tables.by_topic.MLP.confusion.reduce((n,row,i)=>n+row[i],0)}</strong> / {r.dataset.split_counts[2]} correct · seed {r.settings.export_seed}, one run</p>
+    <p class="counter"><strong data-correct>{stillHits[0]}</strong> / {r.dataset.split_counts[2]} correct · seed {r.settings.export_seed}, one run</p>
   </div>
     <div class="transport">
       <button hidden type="button" data-play aria-label="Pause film">Pause</button>

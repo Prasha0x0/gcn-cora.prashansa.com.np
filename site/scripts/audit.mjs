@@ -233,12 +233,17 @@ if (parts.includes('lighthouse')) {
               await page.goto(origin + '/?film=1');
               await page.waitForFunction(() => window.__film);
               assert.equal(await page.locator('#film').getAttribute('data-tier'), 'scene');
+              await page.evaluate(() => window.__film.seek(0));
+              assert.equal(await page.locator('.engraving > text[visibility="visible"]').count(), 7);
+              assert.equal(await page.locator('#film').evaluate(el => getComputedStyle(el).colorScheme), 'dark');
+              const firstCount = await page.locator('[data-correct]').textContent();
+              assert.equal(firstCount, await page.locator('.film-cue').first().getAttribute('data-still-hits'));
               // A child mark can override SVG visibility. The entire finder must
               // leave the rendered chart even when jumping straight from an error.
-              await page.evaluate(() => window.__film.seek(6));
+              await page.evaluate(() => window.__film.seek(8));
               const finder = page.locator('.engraving > g').first();
               assert.ok(await finder.isVisible());
-              await page.evaluate(() => window.__film.seek(20));
+              await page.evaluate(() => window.__film.seek(22));
               assert.equal(await finder.isVisible(), false);
 
               await page.evaluate(() =>

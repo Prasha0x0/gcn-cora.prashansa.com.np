@@ -4,7 +4,6 @@ interface Scene {
   seek(seconds: number): void;
   resize(w: number, h: number): void;
   dispose(): void;
-  setTheme?(dark: boolean): void;
   setQuality?(q: { pixelRatio: number; detail: number }): void;
 }
 declare global {
@@ -51,11 +50,6 @@ let raf = 0,
   tier = 0;
 const phone = matchMedia('(max-width: 650px) and (orientation:portrait)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const scheme = matchMedia('(prefers-color-scheme:dark)');
-const dark = () =>
-  document.documentElement.dataset.theme
-    ? document.documentElement.dataset.theme === 'dark'
-    : scheme.matches;
 const active = () => ready && visible && !left && !document.hidden;
 const playing = () => !paused && !held && !globalPause;
 let current = -1;
@@ -64,9 +58,14 @@ const stillImages = new Map<number, HTMLImageElement>();
 const stillLoads = new Map<number, Promise<void>>();
 const portraits = stills.dataset.portraits?.split(' ');
 let lastStill = -1;
+const posterImage = art.querySelector<HTMLImageElement>('.film-poster img')!;
 function loadStill(i: number) {
   const pending = stillLoads.get(i);
   if (pending) return pending;
+  if (i === 0 && config.film.poster.wide === 0 && config.film.poster.tall === 0) {
+    stillImages.set(i, posterImage);
+    return Promise.resolve();
+  }
   const { id } = chapters[i];
   const picture = document.createElement('picture');
   if (portraits?.includes(id)) {
@@ -102,7 +101,8 @@ function updateCopy() {
     const fade = Math.min(0.35, (end - chapters[i].start) / 2);
     const loaded = stillImages.has(i);
     const counter = root.querySelector<HTMLElement>("[data-correct]");
-    if (loaded && counter) counter.textContent = cues[i].dataset.stillHits ?? "";
+    const hits = cues[i].dataset.stillHits ?? "";
+    if (loaded && counter && counter.textContent !== hits) counter.textContent = hits;
     if (loaded) {
       lastStill = i;
       if (end - time <= 1) void loadStill(next);
@@ -112,6 +112,7 @@ function updateCopy() {
       : 0;
     const posterTime = phone.matches ? config.film.poster.tall : config.film.poster.wide;
     for (const [j, img] of stillImages) {
+      if (img === posterImage) continue;
       const poster = j === 0 && posterTime === chapters[0].start;
       let opacity = 0;
       if (!poster) {
@@ -120,7 +121,8 @@ function updateCopy() {
       }
       const level = String(Math.round(opacity * 1000) / 1000);
       if (img.style.opacity !== level) img.style.opacity = level;
-      img.style.zIndex = j === next && j !== lastStill ? '2' : '1';
+      const layer = j === next && j !== lastStill ? '2' : '1';
+      if (img.style.zIndex !== layer) img.style.zIndex = layer;
     }
   }
   range.value = String(time);
@@ -161,11 +163,11 @@ function configure() {
   if (!scene) return;
   try {
     scene.setQuality?.({
-      pixelRatio: tier === 0 ? Math.min(1.5, devicePixelRatio) : 0.8,
-      detail: tier < 2 ? 1 : 0.5,
+      pixelRatio: tier === 0 ? Math.min(1.5, devicePixelRatio) : tier === 1 ? 0.8 : tier === 2 ? 0.6 : 0.45,
+      detail: tier < 2 ? 1 : tier === 2 ? 0.65 : 0.35,
     });
     scene.resize(art.clientWidth || 1, art.clientHeight || 1);
-    scene.setTheme?.(dark());
+
     draw();
   } catch {
     useStills();
@@ -183,7 +185,7 @@ async function build() {
     const renderer = String(gl.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER));
     gl.getExtension('WEBGL_lose_context')?.loseContext();
     if (!capture && /swiftshader|llvmpipe|software|softpipe|basic render/i.test(renderer))
-      throw Error('Software renderer');
+      tier = 2;
     const api: {
       loadData?: () => Promise<unknown>;
       createScene: (c: HTMLCanvasElement, d: any) => Scene | Promise<Scene>;
@@ -217,13 +219,13 @@ function animate(now: number) {
   raf = 0;
   if (!active() || !playing()) return;
   const dt = previous ? now - previous : 0;
-  time = wrap(time + Math.min(100, dt) / 1000);
+  time = wrap(time + dt / 1000);
   previous = now;
   if (scene && dt > 0 && !capture) {
     samples++;
     sampleTotal += dt;
-    if (samples >= 50) {
-      if (sampleTotal / samples > 30) {
+    if (sampleTotal >= 1200 && samples >= 3) {
+      if (sampleTotal / samples > (tier < 3 ? 34 : 160)) {
         tier++;
         if (tier >= 4) useStills();
         else configure();
@@ -232,7 +234,8 @@ function animate(now: number) {
       sampleTotal = 0;
     }
   }
-  if (tier < 3 || now - lastDraw >= 32) {
+  const drawInterval = fallback ? 80 : tier >= 3 ? 48 : 0;
+  if (now - lastDraw >= drawInterval) {
     draw();
     lastDraw = now;
   }
@@ -249,7 +252,7 @@ function sync() {
   }
   if (!active()) return;
   if (fallback) {
-    if (!stills.childElementCount) useStills();
+    if (root.dataset.tier !== 'stills') useStills();
     root.dataset.tier = 'stills';
   }
   if (!fallback && !scene && !building) {
@@ -330,11 +333,6 @@ range.addEventListener('input', () => {
 for (const mark of root.querySelectorAll<HTMLElement>('.marks span'))
   mark.style.left = (Number(mark.dataset.time) / duration) * 100 + '%';
 new ResizeObserver(configure).observe(art);
-new MutationObserver(configure).observe(document.documentElement, {
-  attributes: true,
-  attributeFilter: ['data-theme'],
-});
-scheme.addEventListener('change', configure);
 document.addEventListener('site:still', (event) => {
   globalPause = (event as CustomEvent<{ paused: boolean }>).detail.paused;
   sync();

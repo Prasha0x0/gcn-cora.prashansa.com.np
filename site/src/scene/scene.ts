@@ -6,27 +6,23 @@ import { chart } from "./constellations";
 import { instrument, svg } from "./finder";
 export { loadData } from "./data";
 
-const day = [
-  "#245d80",
-  "#895510",
-  "#476729",
-  "#a44339",
-  "#655289",
-  "#176b65",
-  "#92466d",
-];
 const night = result.dataset.colors;
 const lerp = THREE.MathUtils.lerp;
 const vertex = `
 attribute float mark, weight, mistake;
-uniform float size, errorAmount;
+uniform float size, errorAmount, lensRadius;
+uniform vec2 lensCentre, viewport;
 varying vec3 ink;
 varying float glyph, error, pointSize;
 void main(){
   vec4 eye=modelViewMatrix*vec4(position,1.);
   ink=color; glyph=mark; error=mistake*errorAmount;
   gl_Position=projectionMatrix*eye;
-  pointSize=clamp(size*weight/max(.13,-eye.z),2.,56.);
+  vec2 offset=(gl_Position.xy/gl_Position.w-lensCentre)*viewport*.5;
+  float radial=length(offset)/max(1.,lensRadius);
+  float magnify=1.+.42*pow(max(0.,1.-radial*radial),2.)*step(1.,lensRadius);
+  gl_Position.xy+=(magnify-1.)*offset*2./viewport*gl_Position.w;
+  pointSize=clamp(size*weight*magnify/pow(max(.16,-eye.z),1.35),2.,72.);
   gl_PointSize=pointSize;
 }`;
 const fragment = `
@@ -43,14 +39,16 @@ void main(){
  if(glyph>5.5)d=r-(.37+.14*cos(6.*a));
  if(error>.01 && cos(3.*a)>-.57)d=min(d,abs(r-.78)-.084*error);
  float edge=1.-smoothstep(-1./pointSize,1./pointSize,d);
- if(edge<.04)discard;
- gl_FragColor=vec4(ink,edge);
+ float halo=.52*exp(-4.2*r*r)*(1.-smoothstep(.72,1.,r));
+ float alpha=max(edge,halo);
+ if(alpha<.01)discard;
+ gl_FragColor=vec4(mix(ink,vec3(1.,.96,.85),.28*edge),alpha);
  #include <colorspace_fragment>
 }`;
 
 function globe() {
   const points: number[] = [];
-  const pos = (lat: number, lon: number, r = 1.32) => [
+  const pos = (lat: number, lon: number, r = 2.45) => [
     r * Math.cos(lat) * Math.sin(lon),
     r * Math.sin(lat),
     r * Math.cos(lat) * Math.cos(lon),
@@ -69,6 +67,18 @@ function globe() {
       ...pos(i % 10 === 0 ? 0.046 : 0.025, i * rad),
     );
   }
+  // An oblique inner limb crosses the field between the camera and the chart.
+  const tilt = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(0.5, 0.23, -0.42),
+  );
+  for (let i = 0; i < 360; i++) {
+    for (const angle of [i, i + 1]) {
+      const p = new THREE.Vector3(
+        ...pos(angle * rad, 0.35, 1.36),
+      ).applyQuaternion(tilt);
+      points.push(p.x, p.y, p.z);
+    }
+  }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute(
     "position",
@@ -76,7 +86,27 @@ function globe() {
   );
   return new THREE.LineSegments(
     geometry,
-    new THREE.LineBasicMaterial({ transparent: true, depthWrite: false }),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { opacity: { value: 0.25 } },
+      vertexShader: `
+      varying float distanceToEye;
+      void main() {
+        vec4 eye = modelViewMatrix * vec4(position,1.);
+        distanceToEye = -eye.z;
+        gl_Position = projectionMatrix * eye;
+      }`,
+      fragmentShader: `
+      uniform float opacity;
+      varying float distanceToEye;
+      void main() {
+        float nearSide = 1.-smoothstep(.2,4.4,distanceToEye);
+        gl_FragColor=vec4(mix(vec3(.25,.42,.55),vec3(.81,.67,.44),nearSide),
+          opacity*(.38+nearSide));
+        #include <colorspace_fragment>
+      }`,
+    }),
   );
 }
 
@@ -93,7 +123,7 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
   const color = new THREE.Float32BufferAttribute(new Float32Array(3 * n), 3);
   const mark = new THREE.Float32BufferAttribute(new Float32Array(n), 1);
   const mistake = new THREE.Float32BufferAttribute(new Float32Array(n), 1);
-  const weight = Float32Array.from(d.degree, (k) => 0.68 + 0.18 * Math.sqrt(k));
+  const weight = Float32Array.from(d.degree, (k) => 0.57 + 0.32 * Math.sqrt(k));
   for (const [key, attr] of Object.entries({
     position,
     color,
@@ -106,8 +136,15 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
     vertexShader: vertex,
     fragmentShader: fragment,
     vertexColors: true,
+    depthWrite: false,
     transparent: true,
-    uniforms: { size: { value: 8 }, errorAmount: { value: 0 } },
+    uniforms: {
+      size: { value: 8 },
+      errorAmount: { value: 0 },
+      lensCentre: { value: new THREE.Vector2() },
+      viewport: { value: new THREE.Vector2() },
+      lensRadius: { value: 0 },
+    },
   });
   const stars = new THREE.Points(geometry, material);
   stars.frustumCulled = false;
@@ -135,6 +172,42 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
   grid.renderOrder = -2;
   world.add(grid);
 
+  // Revolve the cross section of the turned brass bezel. The shoulder, groove
+  // and inner lip have distinct surface normals under the same raking light.
+  const bezelWorld = new THREE.Scene();
+  const bezelCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 2000);
+  bezelCamera.position.z = 1000;
+  const section = [
+    [144, -6],
+    [144, 1],
+    [146, 5],
+    [149, 4],
+    [150, 2],
+    [162, 2],
+    [163, 0],
+    [164, 2],
+    [167, 4],
+    [170, 1],
+    [170, -4],
+    [168, -8],
+    [144, -8],
+    [144, -6],
+  ];
+  const rim = new THREE.Mesh(
+    new THREE.LatheGeometry(
+      section.map(([r, z]) => new THREE.Vector2(r, z)),
+      192,
+    ),
+    new THREE.MeshPhongMaterial({
+      color: 0xb78b4e,
+      specular: 0xffe3a2,
+      shininess: 43,
+      side: THREE.DoubleSide,
+    }),
+  );
+  rim.rotation.x = Math.PI / 2;
+  const key = new THREE.DirectionalLight(0xffe7b3, 2.4);
+  bezelWorld.add(rim, key, new THREE.HemisphereLight(0xffecc3, 0x594531, 1.3));
   const overlay = svg("svg", { class: "engraving", "aria-hidden": "true" });
   const inscription = svg(
     "text",
@@ -173,34 +246,55 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
   const count = document.querySelector<HTMLElement>("[data-correct]");
   let w = 1,
     h = 1,
-    pixel = 1,
-    dark = true;
-  const ink = [day, night].map((p) => p.map((c) => new THREE.Color(c)));
-  const ground = new THREE.Color(),
+    pixel = 1;
+  const palette = night.map((c) => new THREE.Color(c));
+  const ground = new THREE.Color("#0d2034"),
     temp = new THREE.Vector3();
+  renderer.setClearColor(ground);
+  night.forEach((c, i) => {
+    overlay.style.setProperty("--star-" + i, c);
+    bones[i].material.color.set(c);
+  });
+  net.material.color.set("#aecdd3");
+
+  // One real incoming citation per switching paper. Only the short section of
+  // the index sweep currently in flight needs space in the pulse buffer.
+  const flight = 0.045;
+  const pulses = new THREE.BufferGeometry();
+  const tips = new THREE.Float32BufferAttribute(
+    new Float32Array(3 * (Math.ceil(n * flight) + 2)),
+    3,
+  );
+  pulses.setAttribute("position", tips);
+  const light = new THREE.Points(
+    pulses,
+    new THREE.PointsMaterial({
+      color: "#ffdf9e",
+      size: 0.012,
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  light.frustumCulled = false;
+  light.renderOrder = 4;
+  world.add(light);
   return {
     resize(width: number, height: number) {
       w = width;
       h = height;
       renderer.setSize(w, h, false);
+      bezelCamera.left = -w / 2;
+      bezelCamera.right = w / 2;
+      bezelCamera.top = h / 2;
+      bezelCamera.bottom = -h / 2;
+      bezelCamera.updateProjectionMatrix();
       overlay.setAttribute("viewBox", `0 0 ${w} ${h}`);
       if (canvas.parentElement && !overlay.isConnected) canvas.after(overlay);
     },
-    setQuality(q: { pixelRatio: number }) {
+    setQuality(q: { pixelRatio: number; detail: number }) {
       pixel = q.pixelRatio;
+      net.geometry.setDrawRange(0, 2 * Math.floor((all.length * q.detail) / 2));
       renderer.setPixelRatio(pixel);
-    },
-    setTheme(value: boolean) {
-      dark = value;
-      ground.set(dark ? "#0d2034" : "#faf3df");
-      renderer.setClearColor(ground);
-      const palette = dark ? night : day;
-      palette.forEach((c, i) => {
-        (overlay as SVGElement).style.setProperty("--star-" + i, c);
-        bones[i].material.color.set(c);
-      });
-      grid.material.color.set(dark ? "#a1b7ba" : "#586468");
-      net.material.color.set(dark ? "#aecdd3" : "#4b5559");
     },
     seek(seconds: number) {
       const s = timeline(seconds),
@@ -233,7 +327,7 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
       camera.projectionMatrix.elements[8] = 1 - (2 * cx) / w;
       camera.projectionMatrix.elements[9] = (2 * cy) / h - 1;
       camera.updateMatrixWorld();
-      const palette = ink[Number(dark)];
+
       let hits = 0;
       for (let i = 0; i < n; i++) {
         const j = 3 * i;
@@ -271,32 +365,62 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
       }
       for (const attr of [position, color, mark, mistake])
         attr.needsUpdate = true;
+      let moving = 0;
+      if (s.correctFocus && s.mix > 0 && s.mix < 1) {
+        for (let i = Math.max(0, Math.ceil(n * s.mix - 0.5)); i < n; i++) {
+          const remaining = ((i + 0.5) / n - s.mix) / flight;
+          if (remaining >= 1) break;
+          if (d.offsets[i] === d.offsets[i + 1]) continue;
+          const j = d.neighbours[d.offsets[i]];
+          tips.setXYZ(
+            moving++,
+            lerp(position.getX(i), position.getX(j), remaining),
+            lerp(position.getY(i), position.getY(j), remaining),
+            lerp(position.getZ(i), position.getZ(j), remaining),
+          );
+        }
+      }
+      pulses.setDrawRange(0, moving);
+      tips.needsUpdate = moving > 0;
+      temp.fromArray(position.array, 3 * f).project(camera);
+      const radius =
+        (phone
+          ? Math.min(w * 0.37, h * 0.164)
+          : Math.min(w * 0.216, h * (h < 500 ? 0.23 : 0.29))) *
+        (0.3 + 0.7 * s.focus);
+      material.uniforms.lensCentre.value.set(temp.x, temp.y);
+      material.uniforms.viewport.value.set(w, h);
+      material.uniforms.lensRadius.value = ((radius * 145) / 170) * s.focus;
       material.uniforms.size.value =
-        pixel * (phone ? 5.7 : 8.4) * (1 + 0.22 * s.mix);
+        pixel * (phone ? 7.4 : 11.4) * (1 + 0.55 * s.mix);
       material.uniforms.errorAmount.value = s.errors;
       if (count) count.textContent = String(hits);
       grid.rotation.set(0.23, -0.13 + s.turn, 0.3);
-      grid.material.opacity = (dark ? 0.22 : 0.18) * (1 - 0.6 * s.focus);
-      net.material.opacity = s.edges * (dark ? 0.032 : 0.03);
-      bones.forEach((line) => (line.material.opacity = s.edges * 0.36));
+      grid.material.uniforms.opacity.value = 0.24 * (1 - 0.6 * s.focus);
+      net.material.opacity = s.edges * 0.034;
+      bones.forEach((line) => (line.material.opacity = s.edges * 0.65));
 
       renderer.render(world, camera);
 
       temp.fromArray(position.array, 3 * f).project(camera);
       const x = ((temp.x + 1) * w) / 2,
         y = ((1 - temp.y) * h) / 2;
-      sight(
-        x,
-        y,
-        (phone
-          ? Math.min(w * 0.37, h * 0.164)
-          : Math.min(w * 0.216, h * (h < 500 ? 0.23 : 0.29))) *
-          (0.3 + 0.7 * s.focus),
-        s.focus,
-        s.first,
-        s.second,
-        s.correctFocus,
-      );
+      if (s.focus > 0.015) {
+        rim.position.set(x - w / 2, h / 2 - y, 0);
+        rim.scale.setScalar(radius / 170);
+        rim.material.transparent = s.focus < 1;
+        rim.material.opacity = s.focus;
+        key.position.set(
+          Math.cos(seconds * 0.48),
+          Math.sin(seconds * 0.48),
+          0.85,
+        );
+        renderer.autoClear = false;
+        renderer.clearDepth();
+        renderer.render(bezelWorld, bezelCamera);
+        renderer.autoClear = true;
+      }
+      sight(x, y, radius, s.focus, s.first, s.second, s.correctFocus, seconds);
       inscription.setAttribute("x", String(phone ? w * 0.05 : w * 0.052));
       inscription.setAttribute(
         "y",
@@ -324,7 +448,7 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
           (font * 0.32 + 0.8);
         const x = THREE.MathUtils.clamp(
           ((1 + temp.x) * w) / 2,
-          (phone ? 4 : w * 0.394) + half,
+          (phone || card ? 4 : w * (w < 900 ? 0.48 : 0.415)) + half,
           w - half - 5,
         );
         const top = phone ? h * (h < 660 ? 0.405 : 0.385) : h * 0.16,
@@ -358,10 +482,12 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
     },
     dispose() {
       overlay.remove();
-      for (const obj of [stars, net, ...bones, grid]) {
+      for (const obj of [stars, light, net, ...bones, grid]) {
         obj.geometry.dispose();
         obj.material.dispose();
       }
+      rim.geometry.dispose();
+      rim.material.dispose();
       renderer.dispose();
     },
   };
