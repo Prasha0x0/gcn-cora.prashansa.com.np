@@ -430,18 +430,17 @@ export function createScene(canvas: HTMLCanvasElement, d: Atlas) {
         renderer.autoClear = true;
       }
       sight(x, y, radius, s.focus, s.first, s.second, s.correctFocus, seconds);
-      inscription.setAttribute("x", String(phone ? w * 0.05 : w * 0.052));
-      inscription.setAttribute(
-        "y",
-        String(phone ? h * (h < 660 ? 0.79 : 0.84) : h * 0.86),
-      );
-      inscription.setAttribute("font-size", phone ? "8" : "10");
-      inscription.textContent =
-        s.focus > 0.65
-          ? "FIG. II   /   CITATION FINDER"
-          : s.mix > 0.85
-            ? "FIG. III   /   GRAPH COORDINATES"
-            : "FIG. I   /   WORD COORDINATES";
+      inscription.setAttribute("display", phone ? "none" : "inline");
+      if (!phone) {
+        inscription.setAttribute("x", String(w * 0.052));
+        inscription.setAttribute("y", String(h * 0.86));
+        inscription.textContent =
+          s.focus > 0.65
+            ? "FIG. II   /   CITATION FINDER"
+            : s.mix > 0.85
+              ? "FIG. III   /   GRAPH COORDINATES"
+              : "FIG. I   /   WORD COORDINATES";
+      }
       // Keep the engraved names close to their projected centres, leaving room
       // between inscriptions and inside the reading area on both viewports.
       const font = phone

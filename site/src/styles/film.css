@@ -570,11 +570,17 @@ body:has(#film) .mast[data-film-header]:not([data-past]) {
 @media (max-width: 380px) {
   .mast[data-film-header] {
     gap: 4px;
+    padding-inline: max(6px, env(safe-area-inset-left))
+      max(6px, env(safe-area-inset-right));
+  }
+  .mast[data-film-header] .brand {
+    flex-shrink: 0;
+    gap: 4px;
   }
   .mast[data-film-header] :is(.brand, button) {
     white-space: nowrap;
   }
   .mast[data-film-header] button {
-    padding-inline: 6px;
+    padding-inline: 4px;
   }
 }
